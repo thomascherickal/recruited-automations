@@ -1,0 +1,8 @@
+pydantic>=2
+openai>=1
+google-genai
+python-dotenv
+pytest
+# Optional, per chapter:
+# claude-agent-sdk   (02_claude/agent_sdk_example.py)
+# google-adk         (03_gemini/adk_radar)

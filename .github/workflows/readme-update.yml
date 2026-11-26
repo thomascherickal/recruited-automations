@@ -1,0 +1,13 @@
+name: readme-stamp
+on: { workflow_dispatch: {} }
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sed -i '/^Last checked:/d' README.md
+          echo "Last checked: $(date -u +%F)" >> README.md
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add README.md; git commit -m "Update README stamp" || true; git push
