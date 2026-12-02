@@ -1,4 +1,4 @@
-"""One function, four providers. Every chapter script calls call() or call_json()."""
+"""One function, four real providers plus an offline mock. Every chapter script calls call() or call_json()."""
 import json
 import os
 import subprocess
@@ -70,8 +70,10 @@ def call(prompt, provider=None, system=None, model=None, schema=None):
     if provider == "gemini":
         return _gemini(prompt, system, model)
     if provider == "openrouter":
-        return _openai_compatible(prompt, system, model, config.OPENROUTER_BASE_URL,
-                                  os.environ["OPENROUTER_API_KEY"])
+        key = os.getenv("OPENROUTER_API_KEY")
+        if not key:
+            raise RuntimeError("OPENROUTER_API_KEY is not set. Add it to .env or use --provider mock.")
+        return _openai_compatible(prompt, system, model, config.OPENROUTER_BASE_URL, key)
     return _openai_compatible(prompt, system, model, config.OLLAMA_BASE_URL, "ollama")
 
 

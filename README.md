@@ -10,12 +10,27 @@ Book: thomascherickal.com and thomascherickal.github.io
     cd recruited-automations
     pip install -r requirements.txt
     cp .env.example .env      # add one key; OpenRouter's free router costs nothing
-    pytest                    # runs offline with a mock provider
+    pytest                    # offline, mock provider, fails below 100% coverage
+    # put your own files in data/ (git-ignored), for example data/resume.txt
     python 01_positioning/extract_positioning.py data/resume.txt
 
 ## One Switch
 
-Every script calls `llm.call()`. Pick the engine with `--provider` or `RECRUITED_PROVIDER`: `claude`, `gemini`, `openrouter` (default, free router), `ollama` (local), or `mock` (tests).
+Every script calls `llm.call()`. Pick the engine with `--provider` or `RECRUITED_PROVIDER`: `claude`, `gemini`, `openrouter` (default, free router), `ollama` (local), or `mock` (tests). The one exception is `03_gemini/gemini_fit.py`, which defaults to `gemini` because it is the Chapter 3 Gemini example.
+
+## Tests
+
+`pytest` runs 51 offline tests with branch coverage and fails if coverage drops below 100%. No keys, no network: the model providers, the `claude` CLI, the Agent SDK and Google ADK are replaced with stand-ins. The `tests` workflow runs the same command on every push.
+
+## Scheduled Workflows
+
+| Workflow | Needs |
+|---|---|
+| `weekly-profile-audit` | Secrets `OPENROUTER_API_KEY` and `PROFILE_TEXT` (your profile text; `data/` is git-ignored) |
+| `weekly-aeo-probe` | Secret `OPENROUTER_API_KEY`; variables `PROBE_NAME` and `PROBE_QUESTION` |
+| `readme-stamp` | Nothing; run it by hand to add a "Last checked" date |
+
+Each workflow stops with a clear message if something it needs is missing.
 
 ## Layout
 
@@ -47,4 +62,6 @@ License: MIT
 - The Agent SDK monthly credit was announced and then described as unavailable. Check https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan
 - Gemini CLI stopped serving individual Google AI Pro, Ultra and free accounts on 18 June 2026. Use the Gemini API (`--provider gemini`) or Google's Antigravity CLI. Source: https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals
 - GitHub disables scheduled workflows in public repositories after 60 days without activity. Re-enable them in the Actions tab.
-- Not confirmed: the Gemini `response_schema` syntax against the current reference, and LiteLLM strings for OpenRouter or Ollama in ADK.
+- Gemini structured output: Google's current page passes the schema under `config.response_format.text` (`mime_type` and `schema`), and its example model is `gemini-3.5-flash`. Source: https://ai.google.dev/gemini-api/docs/structured-output
+- Antigravity CLI (`agy`): headless runs use `agy -p`, and you must sign in once interactively first. It still reads `GEMINI.md`, but `AGENTS.md` is recommended. Source: https://antigravity.google/docs/cli/headless
+- Not confirmed: LiteLLM strings for OpenRouter or Ollama in ADK.

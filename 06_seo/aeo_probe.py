@@ -5,6 +5,9 @@ import llm
 
 
 def score_answer(answer, name):
+    name = name.strip()
+    if not name:
+        raise ValueError("name must not be empty")
     return answer.lower().count(name.lower())
 
 

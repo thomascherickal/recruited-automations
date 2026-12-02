@@ -5,6 +5,9 @@ FIELDS = ("base", "bonus", "equity_per_year", "benefits")
 
 
 def total_comp(offer):
+    unknown = set(offer) - set(FIELDS)
+    if unknown:
+        raise ValueError(f"Unknown offer fields {sorted(unknown)}. Use {FIELDS}.")
     return sum(offer.get(f, 0) for f in FIELDS)
 
 

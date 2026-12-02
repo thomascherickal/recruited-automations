@@ -5,7 +5,7 @@ import os
 from google.adk.agents.llm_agent import LlmAgent
 from google.adk.agents.sequential_agent import SequentialAgent
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
 
 scout = LlmAgent(name="Scout", model=MODEL, output_key="roles",
                  instruction="List five job role titles that fit the profile the user gives. One per line.")

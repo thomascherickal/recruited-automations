@@ -9,7 +9,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install pydantic openai google-genai python-dotenv
-      - run: python 06_seo/aeo_probe.py --name "${{ vars.PROBE_NAME }}" --question "${{ vars.PROBE_QUESTION }}"
+      - run: pip install -r requirements.txt
+      - name: Run probe
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PROBE_NAME: ${{ vars.PROBE_NAME }}
+          PROBE_QUESTION: ${{ vars.PROBE_QUESTION }}
+        run: |
+          if [ -z "$PROBE_NAME" ] || [ -z "$PROBE_QUESTION" ]; then echo "Set the PROBE_NAME and PROBE_QUESTION repository variables first."; exit 1; fi
+          python 06_seo/aeo_probe.py --name "$PROBE_NAME" --question "$PROBE_QUESTION"
