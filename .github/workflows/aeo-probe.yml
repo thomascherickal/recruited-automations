@@ -1,6 +1,6 @@
-name: weekly-aeo-probe
+name: monthly-aeo-probe
 on:
-  schedule: [{ cron: "0 5 * * 1" }]
+  schedule: [{ cron: "0 5 1 * *" }]
   workflow_dispatch:
 jobs:
   probe:

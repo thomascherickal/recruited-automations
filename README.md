@@ -26,8 +26,8 @@ Every script calls `llm.call()`. Pick the engine with `--provider` or `RECRUITED
 
 | Workflow | Needs |
 |---|---|
-| `weekly-profile-audit` | Secrets `OPENROUTER_API_KEY` and `PROFILE_TEXT` (your profile text; `data/` is git-ignored) |
-| `weekly-aeo-probe` | Secret `OPENROUTER_API_KEY`; variables `PROBE_NAME` and `PROBE_QUESTION` |
+| `weekly-profile-audit` (04:00 UTC Mondays) | Secrets `OPENROUTER_API_KEY` and `PROFILE_TEXT` (your profile text; `data/` is git-ignored) |
+| `monthly-aeo-probe` (05:00 UTC on the 1st) | Secret `OPENROUTER_API_KEY`; variables `PROBE_NAME` and `PROBE_QUESTION` |
 | `readme-stamp` | Nothing; run it by hand to add a "Last checked" date |
 
 Each workflow stops with a clear message if something it needs is missing.
