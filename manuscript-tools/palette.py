@@ -1,30 +1,41 @@
-"""The RECRUITED colour system. Every text colour is checked against WCAG 2.x contrast.
+"""The RECRUITED colour system for all three editions, checked against WCAG 2.x contrast.
 
-Light mode is the edition you edit. Dark mode is generated from it by sync_dark.py.
-Targets: 7:1 (WCAG AAA) for every text colour, on screen and on white paper;
-3:1 (WCAG non-text) for table rules.
+You edit the LIGHT edition. sync_editions.py derives the other two from it:
+- DARK: near-black pages for screens, with a printable dark panel;
+- KDP:  black ink on white paper for the paperback.
+
+Targets: 7:1 (WCAG AAA) for every text colour; 3:1 (WCAG non-text) for table lines.
+Light-mode text also passes 7:1 on white paper, so it prints well too.
 """
 
-# light hex -> dark hex, one entry per role, so each role maps unambiguously
-TEXT_MAP = {
-    "1C1C1C": "ECE6D6",  # body text
-    "55503F": "C4BBA5",  # muted: bylines, captions, running heads, page numbers
-    "5C4300": "E6C972",  # title, chapter headings, contents heading
-    "6B5010": "C9A84C",  # section and subsection headings, series line
-    "6E5000": "FFD700",  # links (always underlined)
-    "5E4508": "F0DEA8",  # inline code
-    "242424": "E8E2D2",  # code blocks
-}
-FILL_MAP = {
-    "FBF8F1": "0A0A0A",  # page
-    "F2ECDD": "1A1A1A",  # code block shading
-}
-BORDER_MAP = {
-    "9C7F35": "C9A84C",  # table rules
-}
-LIGHT_PAGE, DARK_PAGE = "FBF8F1", "0A0A0A"
-LIGHT_CODE_BG, DARK_CODE_BG = "F2ECDD", "1A1A1A"
+LIGHT_PAGE, DARK_PAGE, PAPER = "FBF8F1", "0A0A0A", "FFFFFF"
+LIGHT_CODE_BG, DARK_CODE_BG, KDP_CODE_BG = "F2ECDD", "1A1A1A", "F2F2F2"
 TEXT_TARGET, RULE_TARGET = 7.0, 3.0
+
+# role: (light, dark, kdp)
+ROLES = {
+    "body text":                    ("1C1C1C", "ECE6D6", "000000"),
+    "muted text":                   ("55503F", "C4BBA5", "333333"),
+    "title and chapter headings":   ("5C4300", "E6C972", "000000"),
+    "section headings":             ("6B5010", "C9A84C", "000000"),
+    "links (underlined)":           ("6E5000", "FFD700", "6E5000"),
+    "inline code":                  ("5E4508", "F0DEA8", "000000"),
+    "code blocks":                  ("242424", "E8E2D2", "000000"),
+}
+FILLS = {
+    "page":          (LIGHT_PAGE, DARK_PAGE, None),       # None: no page colour in print
+    "code shading":  (LIGHT_CODE_BG, DARK_CODE_BG, KDP_CODE_BG),
+}
+RULES = {
+    "table lines":   ("9C7F35", "C9A84C", "000000"),
+}
+
+EDITIONS = {"dark": 1, "kdp": 2}
+
+
+def colour_map(table, edition):
+    i = EDITIONS[edition]
+    return {row[0]: row[i] for row in table.values()}
 
 
 def luminance(hex_colour):

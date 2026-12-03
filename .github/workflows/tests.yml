@@ -16,6 +16,6 @@ jobs:
         run: pytest -m e2e --no-cov
       - name: Everything, with the 100% line and branch coverage gate
         run: pytest
-      - name: Manuscript tools (light-to-dark sync), with their own 100% coverage gate
+      - name: Manuscript tools (light to dark and KDP sync), with their own 100% coverage gate
         working-directory: manuscript-tools
         run: python -m pytest -q -p no:cacheprovider -o addopts="" --cov=. --cov-config=.coveragerc --cov-fail-under=100
