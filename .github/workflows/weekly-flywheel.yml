@@ -1,0 +1,26 @@
+name: weekly-flywheel
+on:
+  schedule: [{ cron: "30 4 * * 1" }]
+  workflow_dispatch:
+jobs:
+  flywheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      # data/ is git-ignored, so the config and your files come from one secret:
+      # FLYWHEEL_BUNDLE is a JSON object mapping file names to their text,
+      # for example {"flywheel.json": "...", "profile.txt": "...", "feed.json": "..."}.
+      - name: Unpack your private files
+        env:
+          FLYWHEEL_BUNDLE: ${{ secrets.FLYWHEEL_BUNDLE }}
+        run: |
+          if [ -z "$FLYWHEEL_BUNDLE" ]; then echo "Add a FLYWHEEL_BUNDLE repository secret first."; exit 1; fi
+          python -c "import json,os,pathlib; [pathlib.Path('data',k).write_text(v) for k,v in json.loads(os.environ['FLYWHEEL_BUNDLE']).items()]"
+      - run: python recruited.py weekly --config data/flywheel.json --base data
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with: { name: weekly-digest, path: drafts/ }

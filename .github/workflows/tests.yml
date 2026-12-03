@@ -8,4 +8,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
-      - run: pytest
+      - name: Smoke (fast fail if anything cannot start)
+        run: pytest -m smoke --no-cov
+      - name: Unit, functional, integration and regression
+        run: pytest -m "unit or functional or integration or regression" --no-cov
+      - name: End-to-end (real subprocess runs, mock provider)
+        run: pytest -m e2e --no-cov
+      - name: Everything, with the 100% line and branch coverage gate
+        run: pytest

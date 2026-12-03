@@ -1,0 +1,10 @@
+{
+  "headline": "Platform Engineer | Kubernetes, Python | Cut a SaaS team's cloud bill by 25%",
+  "keywords": ["Kubernetes", "Python", "Terraform", "AWS", "Observability"],
+  "profile_file": "profile.txt",
+  "feed": "feed.json",
+  "proof_file": "proof.txt",
+  "threshold": 40,
+  "leads_file": "leads.json",
+  "messages_dir": "messages"
+}

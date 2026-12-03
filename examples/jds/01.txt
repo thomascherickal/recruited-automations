@@ -1,0 +1,1 @@
+Senior Platform Engineer. Kubernetes, Terraform, AWS. Python for tooling. Observability with OpenTelemetry.

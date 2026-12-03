@@ -49,3 +49,17 @@ def fake_module(monkeypatch):
             monkeypatch.setattr(sys.modules[".".join(parts[:-1])], parts[-1], mod, raising=False)
         return mod
     return _install
+
+
+SUITES = ("unit", "smoke", "functional", "integration", "regression", "e2e")
+
+
+def pytest_collection_modifyitems(items):
+    """Mark every test with its suite, taken from its folder, so `pytest -m smoke` works."""
+    for item in items:
+        suite = pathlib.Path(str(item.fspath)).parent.name
+        if suite in SUITES:
+            item.add_marker(getattr(pytest.mark, suite))
+
+
+EXAMPLES = ROOT / "examples"

@@ -1,6 +1,14 @@
 [tool.pytest.ini_options]
 addopts = "-q --cov --cov-report=term-missing --cov-fail-under=100"
 testpaths = ["tests"]
+markers = [
+    "unit: one function or class in isolation",
+    "smoke: every module imports and every command starts",
+    "functional: each feature does what the book says, through its public interface",
+    "integration: several modules working together",
+    "regression: bugs that were fixed, and golden outputs that must not drift",
+    "e2e: real subprocess runs of the command-line tools, start to finish",
+]
 
 [tool.coverage.run]
 source = ["."]

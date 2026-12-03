@@ -1,0 +1,6 @@
+[
+  {"name": "Recruiter A", "company": "Example Logistics", "contacted": "2027-01-04", "replied": false},
+  {"name": "Recruiter B", "company": "Example Health", "contacted": "2027-01-01", "replied": false},
+  {"name": "Recruiter C", "company": "Example Media", "contacted": "2026-12-15", "replied": false},
+  {"name": "Recruiter D", "company": "Example Bank", "contacted": "2027-01-06", "replied": true}
+]

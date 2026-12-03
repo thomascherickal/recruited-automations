@@ -18,9 +18,43 @@ Book: thomascherickal.com and thomascherickal.github.io
 
 Every script calls `llm.call()`. Pick the engine with `--provider` or `RECRUITED_PROVIDER`: `claude`, `gemini`, `openrouter` (default, free router), `ollama` (local), or `mock` (tests). The one exception is `03_gemini/gemini_fit.py`, which defaults to `gemini` because it is the Chapter 3 Gemini example.
 
+## The Flywheel Run
+
+One command turns the whole Inbound Flywheel once and writes a digest for you to review. It drafts and reminds. It never sends, posts or applies.
+
+    python recruited.py doctor
+    python recruited.py weekly --config examples/flywheel.example.json --base examples --provider mock --today 2027-01-07
+
+Copy `examples/flywheel.example.json` into `data/` and point it at your own files when you are ready.
+
+## Automation Features by Chapter
+
+| Chapter | Script | What it does |
+|---|---|---|
+| 1 | `01_positioning/market_scan.py` | Counts repeating skills across job descriptions, buckets them, lists your gaps |
+| 2 | `02_claude/guarded_agent.py` | A tool-using agent with a sandbox, an allowlist, a step cap and an audit log, on any provider |
+| 3 | `03_gemini/radar_pipeline.py` | Scout, Analyst, Writer and Reviewer stages over a saved job feed; approved drafts wait in a queue |
+| 4 | `04_signal/headline_lint.py` | Checks the 220-character limit, keywords in the first 60 characters, clichés and proof |
+| 5 | `05_proof/fact_guard.py` | Flags any number in a draft that your own notes do not contain |
+| 6 | `06_seo/identity_check.py`, `06_seo/llms_txt.py` | Finds name, title and location mismatches; writes llms.txt |
+| 7 | `07_outreach/followups.py`, `07_outreach/scam_check.py` | Day 3, 7 and 14 follow-ups with a calendar export; fake-job warning signs |
+| 8 | `08_offer/band.py`, `08_offer/offer_score.py` | Salary band and anchor from several sources; offers scored on discounted money plus your ratings |
+| All | `recruited.py` | The weekly Flywheel Run and a setup doctor |
+
 ## Tests
 
-`pytest` runs 51 offline tests with branch coverage and fails if coverage drops below 100%. No keys, no network: the model providers, the `claude` CLI, the Agent SDK and Google ADK are replaced with stand-ins. The `tests` workflow runs the same command on every push.
+`pytest` runs 193 offline tests and fails if line or branch coverage drops below 100%. No keys, no network: model providers, the `claude` CLI, the Agent SDK and Google ADK are replaced with stand-ins, and every model call uses the mock provider.
+
+| Suite | Folder | Tests | What it proves |
+|---|---|---|---|
+| Unit | `tests/unit` | 51 | Each function and provider adapter in isolation |
+| Smoke | `tests/smoke` | 44 | Every module imports and every command prints its help |
+| Functional | `tests/functional` | 62 | Every feature does what its chapter says |
+| Integration | `tests/integration` | 14 | Modules working together, including the full Flywheel Run |
+| Regression | `tests/regression` | 11 | Fixed bugs stay fixed; golden outputs do not drift |
+| End-to-end | `tests/e2e` | 11 | Real subprocess runs of the tools, exactly as you type them |
+
+Run one suite with `pytest -m smoke` (or `unit`, `functional`, `integration`, `regression`, `e2e`). The `tests` workflow runs them in that order on every push.
 
 ## Scheduled Workflows
 
@@ -29,6 +63,7 @@ Every script calls `llm.call()`. Pick the engine with `--provider` or `RECRUITED
 | `weekly-profile-audit` (04:00 UTC Mondays) | Secrets `OPENROUTER_API_KEY` and `PROFILE_TEXT` (your profile text; `data/` is git-ignored) |
 | `monthly-aeo-probe` (05:00 UTC on the 1st) | Secret `OPENROUTER_API_KEY`; variables `PROBE_NAME` and `PROBE_QUESTION` |
 | `readme-stamp` | Nothing; run it by hand to add a "Last checked" date |
+| `weekly-flywheel` (04:30 UTC Mondays) | Secrets `OPENROUTER_API_KEY` and `FLYWHEEL_BUNDLE` (your config and files as one JSON object); uploads the digest as an artifact |
 
 Each workflow stops with a clear message if something it needs is missing.
 

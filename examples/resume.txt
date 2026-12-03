@@ -1,0 +1,2 @@
+Ravi Kumar
+Platform engineer with Python, Docker and AWS. Built CI/CD pipelines.

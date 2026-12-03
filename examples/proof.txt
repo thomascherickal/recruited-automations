@@ -1,0 +1,3 @@
+Migrated 14 services to Kubernetes and cut the monthly cloud bill by 25%.
+Built a Terraform module library used by 3 teams.
+Wrote an open-source tracing starter kit for Python services.

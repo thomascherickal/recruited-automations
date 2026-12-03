@@ -1,0 +1,10 @@
+[
+  {"title": "Senior Platform Engineer", "company": "Example Logistics", "url": "https://jobs.example.com/1",
+   "text": "Kubernetes, Terraform and AWS. Python for tooling. Strong observability practice."},
+  {"title": "Senior Platform Engineer", "company": "Example Logistics", "url": "https://jobs.example.com/1",
+   "text": "Duplicate of the first posting."},
+  {"title": "Frontend Developer", "company": "Example Media", "url": "https://jobs.example.com/2",
+   "text": "React and CSS. Design systems."},
+  {"title": "Cloud Cost Engineer", "company": "Example Health", "url": "https://jobs.example.com/3",
+   "text": "Python, AWS and Kubernetes. Help us reduce cloud spend."}
+]
