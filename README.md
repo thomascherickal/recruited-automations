@@ -2,7 +2,7 @@
 
 Companion code for **The Inbound Recruiter Blueprint: How to Make Recruiters Chase You (RECRUITED)** by Thomas Cherickal, Generative AI Consultant, The Digital Futurist (2020-present).
 
-Book: thomascherickal.com and thomascherickal.github.io
+Book: thomascherickal.com and thedigitalfuturist.com
 
 ## Quick Start
 
