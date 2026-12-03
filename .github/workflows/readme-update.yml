@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: |
           sed -i '/^Last checked:/d' README.md
           echo "Last checked: $(date -u +%F)" >> README.md
