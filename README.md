@@ -43,12 +43,12 @@ Copy `examples/flywheel.example.json` into `data/` and point it at your own file
 
 ## Tests
 
-`pytest` runs 277 offline tests and fails if line or branch coverage drops below 100%. No keys, no network: model providers, the `claude` CLI, the Agent SDK and Google ADK are replaced with stand-ins, and every model call uses the mock provider.
+`pytest` runs 279 offline tests and fails if line or branch coverage drops below 100%. No keys, no network: model providers, the `claude` CLI, the Agent SDK and Google ADK are replaced with stand-ins, and every model call uses the mock provider.
 
 | Suite | Folder | Tests | What it proves |
 |---|---|---|---|
 | Unit | `tests/unit` | 54 | Each function and provider adapter in isolation |
-| Smoke | `tests/smoke` | 116 | Every module imports, every command prints its help, and every file keeps the 100-line rule |
+| Smoke | `tests/smoke` | 118 | Every module imports, every command prints its help, and every script and test file stays below 100 lines |
 | Functional | `tests/functional` | 62 | Every feature does what its chapter says |
 | Integration | `tests/integration` | 14 | Modules working together, including the full Flywheel Run |
 | Regression | `tests/regression` | 20 | Fixed bugs stay fixed, including Windows-only ones; golden outputs do not drift |
@@ -67,7 +67,7 @@ The same commands work on every operating system. The `tests` workflow runs ever
 
 ## Rules for Contributors and Coding Agents
 
-`AGENTS.md` holds the house rules: no script file and no test file longer than 100 lines, the cross-platform rules (`pathlib`, UTF-8, `shutil.which`, `os.replace`) and the 100% coverage gate. `tests/smoke/test_file_size.py` enforces the 100-line rule.
+`AGENTS.md` holds the house rules: every script file and every test file below 100 lines, the cross-platform rules (`pathlib`, UTF-8, `shutil.which`, `os.replace`) and the 100% coverage gate. `tests/smoke/test_file_size.py` enforces the 100-line rule.
 
 ## Keeping the Dark-Mode and KDP Manuscripts in Sync
 
@@ -141,7 +141,7 @@ Table lines reach at least 3:1. `palette.py` holds the colours and `--check` rec
     python -m pytest -q -p no:cacheprovider -o addopts="" --cov=. --cov-config=.coveragerc --cov-fail-under=100
 
 28 tests cover every line and branch of the sync tool and its modules. The `tests` workflow runs them as a
-separate step, so the book's own suite stays at 277 tests.
+separate step, so the book's own suite stays at 279 tests.
 
 ## Scheduled Workflows
 

@@ -110,4 +110,4 @@ The tool works the same on Windows, macOS, Linux and ChromeOS. On Windows, run i
 | `page.py` | Page colour and the dark print panel |
 | `palette.py` | Every colour, in one table |
 
-No file in this folder is longer than 100 lines (see `AGENTS.md` at the top of the repository).
+Every file in this folder, tests included, is below 100 lines (see `AGENTS.md` at the top of the repository).

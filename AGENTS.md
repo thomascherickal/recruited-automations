@@ -5,15 +5,17 @@ Humans should follow them too.
 
 ## The 100-Line Rule
 
-**No script file and no test file may be longer than 100 lines.** This covers every `.py`, `.sh`, `.ps1`, `.bat`,
-`.js` and `.ts` file, including `tests/`, `manuscript-tools/` and `conftest.py` files.
+**Every script file and every test file stays below 100 lines (99 at most).** This covers every `.py`, `.sh`,
+`.ps1`, `.bat`, `.js` and `.ts` file, including test files, test helpers such as `conftest.py` and
+`tests/e2e/e2e_helpers.py`, and everything in `manuscript-tools/`.
 
-- When a file would pass 100 lines, split it into modules by responsibility before adding more. Do not squeeze
+- When a file would reach 100 lines, split it into modules by responsibility before adding more. Do not squeeze
   lines together, drop docstrings or remove tests to stay under the limit.
 - A chapter script keeps its name and its command-line interface. Move helpers into a sibling module in the same
   folder (for example `02_claude/agent_tools.py` next to `guarded_agent.py`) and import them, so every command in
   the book still works.
-- Split test files by chapter or by module. Shared fixtures and helpers go in `conftest.py`.
+- Split test files by chapter or by module. Shared fixtures and helpers go in `conftest.py`, or in a helper module
+  next to the tests (as `tests/e2e/e2e_helpers.py` does) when `conftest.py` is near the limit.
 - `tests/smoke/test_file_size.py` enforces the rule, so the `tests` workflow fails when a file is too long.
 
 ## Works on Windows, macOS, Linux and ChromeOS
