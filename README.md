@@ -90,6 +90,8 @@ only, never your text, headings, table of contents or 6x9 layout. It needs Pytho
   into place.
 - Keep `build.py`, `check.py`, `editions.py`, `page.py`, `recolour.py` and `palette.py` in the same folder as
   `sync_editions.py`.
+- The first line of every run shows the dark page colour and the `palette.py` it loaded. It should read
+  `Dark page colour: 000000`; anything else means an older `palette.py` is being used, so run `git pull` first.
 
 ### Before You Upload to KDP
 

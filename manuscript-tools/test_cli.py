@@ -18,6 +18,13 @@ def test_main_sync_both(tmp_path, capsys):
     assert (tmp_path / "RECRUITED-KDP-6x9-manuscript.docx").exists()
 
 
+def test_main_reports_the_palette_it_loaded(tmp_path, capsys):
+    light = make_docx(tmp_path / "l.docx", BODY)
+    cli.main([str(light), "--check"])
+    first = capsys.readouterr().out.splitlines()[0]
+    assert first.startswith("Dark page colour: 000000 (palette: ") and first.endswith("palette.py)")
+
+
 def test_main_only_and_check(tmp_path, capsys):
     light = make_docx(tmp_path / "l.docx", BODY)
     assert cli.main([str(light), "--only", "kdp", "--kdp", str(tmp_path / "out.docx")]) == 0

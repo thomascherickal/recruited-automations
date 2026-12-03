@@ -30,7 +30,10 @@ python sync_editions.py RECRUITED-light-mode-manuscript.docx --check    # contra
 | `--interval N` | Seconds between checks in `--watch` mode. |
 | `--check` | Prints the contrast report only. Exit code 1 means a colour is below target. |
 
-Every run prints the contrast report first. The tool refuses to run if an output path would overwrite the
+Every run first prints the dark page colour and the full path of the `palette.py` it loaded, for example
+`Dark page colour: 000000 (palette: /home/you/recruited-automations/manuscript-tools/palette.py)`. If it shows
+another colour or another folder, Python is using an older copy: replace that file or run `git pull`, then run the
+tool again. After that it prints the contrast report. The tool refuses to run if an output path would overwrite the
 light-mode file. Each edition is written to a temporary file and then moved into place, so a half-written file
 never replaces a good one. If Word is still saving when `--watch` looks, it waits and tries again.
 

@@ -28,6 +28,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build import default_name, sync, watch  # noqa: E402
 from check import check  # noqa: E402
+import palette  # noqa: E402
 
 
 def main(argv=None):
@@ -45,6 +46,7 @@ def main(argv=None):
     outputs = {e: pathlib.Path(getattr(a, e) or default_name(light, e)) for e in wanted}
     if any(p.resolve() == light.resolve() for p in outputs.values()):
         ap.error("an output would overwrite the light-mode file")
+    print(f"Dark page colour: {palette.DARK_PAGE} (palette: {pathlib.Path(palette.__file__).resolve()})")
     rows, ok = check(light)
     print("\n".join(rows))
     if a.check:
