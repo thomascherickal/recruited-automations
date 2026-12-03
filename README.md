@@ -32,29 +32,42 @@ Copy `examples/flywheel.example.json` into `data/` and point it at your own file
 | Chapter | Script | What it does |
 |---|---|---|
 | 1 | `01_positioning/market_scan.py` | Counts repeating skills across job descriptions, buckets them, lists your gaps |
-| 2 | `02_claude/guarded_agent.py` | A tool-using agent with a sandbox, an allowlist, a step cap and an audit log, on any provider |
-| 3 | `03_gemini/radar_pipeline.py` | Scout, Analyst, Writer and Reviewer stages over a saved job feed; approved drafts wait in a queue |
+| 2 | `02_claude/guarded_agent.py` (tools in `agent_tools.py`) | A tool-using agent with a sandbox, an allowlist, a step cap and an audit log, on any provider |
+| 3 | `03_gemini/radar_pipeline.py` (rule stages in `radar_stages.py`) | Scout, Analyst, Writer and Reviewer stages over a saved job feed; approved drafts wait in a queue |
 | 4 | `04_signal/headline_lint.py` | Checks the 220-character limit, keywords in the first 60 characters, clichés and proof |
 | 5 | `05_proof/fact_guard.py` | Flags any number in a draft that your own notes do not contain |
 | 6 | `06_seo/identity_check.py`, `06_seo/llms_txt.py` | Finds name, title and location mismatches; writes llms.txt |
 | 7 | `07_outreach/followups.py`, `07_outreach/scam_check.py` | Day 3, 7 and 14 follow-ups with a calendar export; fake-job warning signs |
 | 8 | `08_offer/band.py`, `08_offer/offer_score.py` | Salary band and anchor from several sources; offers scored on discounted money plus your ratings |
-| All | `recruited.py` | The weekly Flywheel Run and a setup doctor |
+| All | `recruited.py` (stages in `flywheel.py`) | The weekly Flywheel Run and a setup doctor |
 
 ## Tests
 
-`pytest` runs 193 offline tests and fails if line or branch coverage drops below 100%. No keys, no network: model providers, the `claude` CLI, the Agent SDK and Google ADK are replaced with stand-ins, and every model call uses the mock provider.
+`pytest` runs 277 offline tests and fails if line or branch coverage drops below 100%. No keys, no network: model providers, the `claude` CLI, the Agent SDK and Google ADK are replaced with stand-ins, and every model call uses the mock provider.
 
 | Suite | Folder | Tests | What it proves |
 |---|---|---|---|
-| Unit | `tests/unit` | 51 | Each function and provider adapter in isolation |
-| Smoke | `tests/smoke` | 44 | Every module imports and every command prints its help |
+| Unit | `tests/unit` | 54 | Each function and provider adapter in isolation |
+| Smoke | `tests/smoke` | 116 | Every module imports, every command prints its help, and every file keeps the 100-line rule |
 | Functional | `tests/functional` | 62 | Every feature does what its chapter says |
 | Integration | `tests/integration` | 14 | Modules working together, including the full Flywheel Run |
-| Regression | `tests/regression` | 11 | Fixed bugs stay fixed; golden outputs do not drift |
+| Regression | `tests/regression` | 20 | Fixed bugs stay fixed, including Windows-only ones; golden outputs do not drift |
 | End-to-end | `tests/e2e` | 11 | Real subprocess runs of the tools, exactly as you type them |
 
 Run one suite with `pytest -m smoke` (or `unit`, `functional`, `integration`, `regression`, `e2e`). The `tests` workflow runs them in that order on every push.
+
+### Windows, macOS, Linux and ChromeOS
+
+The same commands work on every operating system. The `tests` workflow runs every suite on Windows, macOS and Ubuntu, each on Python 3.12 and the newest Python 3. ChromeOS runs Python in its Linux container (Settings > Developers > Linux development environment), so the Ubuntu jobs cover it. On Windows, use PowerShell or Command Prompt in the repository folder:
+
+    py -m pip install -r requirements.txt
+    py -m pytest
+
+`02_claude/agent_sdk_example.py` and `03_gemini/adk_radar/agent.py` need their own SDKs (`pip install claude-agent-sdk google-adk`). The tests replace both SDKs with stand-ins, so you do not need them to run the tests.
+
+## Rules for Contributors and Coding Agents
+
+`AGENTS.md` holds the house rules: no script file and no test file longer than 100 lines, the cross-platform rules (`pathlib`, UTF-8, `shutil.which`, `os.replace`) and the 100% coverage gate. `tests/smoke/test_file_size.py` enforces the 100-line rule.
 
 ## Keeping the Dark-Mode and KDP Manuscripts in Sync
 
@@ -75,7 +88,8 @@ only, never your text, headings, table of contents or 6x9 layout. It needs Pytho
 - `--only dark` or `--only kdp` rebuilds one edition. `--dark PATH` and `--kdp PATH` choose the output files.
 - The tool refuses to overwrite the light-mode file, and writes each edition to a temporary file before moving it
   into place.
-- Keep `palette.py` in the same folder as `sync_editions.py`.
+- Keep `build.py`, `check.py`, `editions.py`, `page.py`, `recolour.py` and `palette.py` in the same folder as
+  `sync_editions.py`.
 
 ### Before You Upload to KDP
 
@@ -126,8 +140,8 @@ Table lines reach at least 3:1. `palette.py` holds the colours and `--check` rec
     cd manuscript-tools
     python -m pytest -q -p no:cacheprovider -o addopts="" --cov=. --cov-config=.coveragerc --cov-fail-under=100
 
-25 tests cover every line and branch of the sync tool and its palette. The `tests` workflow runs them as a
-separate step, so the book's own suite stays at 193 tests.
+28 tests cover every line and branch of the sync tool and its modules. The `tests` workflow runs them as a
+separate step, so the book's own suite stays at 277 tests.
 
 ## Scheduled Workflows
 

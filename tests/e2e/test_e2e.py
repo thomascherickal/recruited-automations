@@ -11,12 +11,12 @@ import pytest
 
 from conftest import EXAMPLES, ROOT
 
-ENV = {**os.environ, "RECRUITED_PROVIDER": "mock", "PYTHONDONTWRITEBYTECODE": "1"}
+ENV = {**os.environ, "RECRUITED_PROVIDER": "mock", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1"}
 
 
 def run(*args, cwd=ROOT):
     return subprocess.run([sys.executable, *map(str, args)], cwd=cwd, env=ENV,
-                          capture_output=True, text=True, timeout=120)
+                          capture_output=True, text=True, encoding="utf-8", timeout=120)
 
 
 def test_flywheel_weekly_end_to_end(tmp_path):

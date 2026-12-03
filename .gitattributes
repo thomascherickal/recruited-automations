@@ -1,1 +1,6 @@
-tests/regression/golden/* -text
+# Same bytes on Windows, macOS, Linux and ChromeOS checkouts
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.docx binary
+tests/regression/golden/** -text

@@ -4,7 +4,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import llm
 from schemas import InboxVerdict
 
-PROMPT = (pathlib.Path(__file__).resolve().parent.parent / "prompts" / "inbox.md").read_text()
+PROMPT = (pathlib.Path(__file__).resolve().parent.parent / "prompts" / "inbox.md").read_text(encoding="utf-8")
 SPAM_MARKERS = ("dear candidate", "urgent requirement", "share your resume", "immediate joiner")
 
 
@@ -23,4 +23,4 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("message"); ap.add_argument("--provider")
     a = ap.parse_args()
-    print(triage(pathlib.Path(a.message).read_text(), a.provider).model_dump_json(indent=2))
+    print(triage(pathlib.Path(a.message).read_text(encoding="utf-8"), a.provider).model_dump_json(indent=2))

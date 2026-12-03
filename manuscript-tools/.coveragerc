@@ -1,4 +1,4 @@
 [run]
 branch = true
 source = .
-omit = test_*.py
+omit = test_*.py, conftest.py

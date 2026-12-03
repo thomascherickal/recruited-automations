@@ -25,7 +25,7 @@ def band(sources):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Combine salary sources into a band and an anchor.")
     ap.add_argument("sources_json", help='[{"source": ..., "low": ..., "high": ...}, ...]')
-    print(json.dumps(band(json.loads(pathlib.Path(ap.parse_args(argv).sources_json).read_text())), indent=2))
+    print(json.dumps(band(json.loads(pathlib.Path(ap.parse_args(argv).sources_json).read_text(encoding="utf-8"))), indent=2))
 
 
 if __name__ == "__main__":

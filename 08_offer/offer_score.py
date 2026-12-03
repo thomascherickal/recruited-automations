@@ -40,7 +40,7 @@ def main(argv=None):
     ap.add_argument("--equity-discount", type=float, default=0.5)
     ap.add_argument("--money-weight", type=float, default=0.7)
     a = ap.parse_args(argv)
-    for r in score(json.loads(pathlib.Path(a.offers_json).read_text()), a.equity_discount, a.money_weight):
+    for r in score(json.loads(pathlib.Path(a.offers_json).read_text(encoding="utf-8")), a.equity_discount, a.money_weight):
         print(f"{r['offer']}: score {r['score']} (money {r['money']:,.0f}, quality {r['quality']:.1f}/5)")
 
 

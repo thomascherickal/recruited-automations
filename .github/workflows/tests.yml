@@ -2,20 +2,30 @@ name: tests
 on: [push, pull_request]
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Windows, macOS and Linux. ChromeOS runs Python in its Linux container, so the Ubuntu jobs cover it.
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.12", "3.x"]
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install -r requirements.txt
-      - name: Smoke (fast fail if anything cannot start)
-        run: pytest -m smoke --no-cov
+        with: { python-version: "${{ matrix.python }}" }
+      - run: python -m pip install -r requirements.txt
+      - name: Smoke (fast fail if anything cannot start, includes the 100-line rule)
+        run: python -m pytest -m smoke --no-cov
       - name: Unit, functional, integration and regression
-        run: pytest -m "unit or functional or integration or regression" --no-cov
+        run: python -m pytest -m "unit or functional or integration or regression" --no-cov
       - name: End-to-end (real subprocess runs, mock provider)
-        run: pytest -m e2e --no-cov
+        run: python -m pytest -m e2e --no-cov
       - name: Everything, with the 100% line and branch coverage gate
-        run: pytest
+        run: python -m pytest
       - name: Manuscript tools (light to dark and KDP sync), with their own 100% coverage gate
         working-directory: manuscript-tools
         run: python -m pytest -q -p no:cacheprovider -o addopts="" --cov=. --cov-config=.coveragerc --cov-fail-under=100

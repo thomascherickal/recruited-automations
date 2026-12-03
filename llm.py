@@ -1,6 +1,7 @@
 """One function, four real providers plus an offline mock. Every chapter script calls call() or call_json()."""
 import json
 import os
+import shutil
 import subprocess
 import types
 import typing
@@ -31,8 +32,14 @@ def _mock_json(schema) -> str:
     return json.dumps({n: _mock_value(f.annotation) for n, f in schema.model_fields.items()})
 
 
+def claude_bin():
+    """Full path to the Claude Code CLI. On Windows this finds the npm `claude.cmd` shim,
+    which subprocess cannot start from the bare name."""
+    return shutil.which("claude") or "claude"
+
+
 def _claude(prompt, system, model):
-    cmd = ["claude", "-p", prompt, "--output-format", "json"]
+    cmd = [claude_bin(), "-p", prompt, "--output-format", "json"]
     if model:
         cmd += ["--model", model]
     if system:

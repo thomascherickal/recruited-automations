@@ -35,7 +35,7 @@ def main(argv=None):
     ap.add_argument("--sender", help="The sender's email address")
     ap.add_argument("--company-domain", help="The company's real domain, e.g. example.com")
     a = ap.parse_args(argv)
-    report = check(pathlib.Path(a.message_file).read_text(), a.sender, a.company_domain)
+    report = check(pathlib.Path(a.message_file).read_text(encoding="utf-8"), a.sender, a.company_domain)
     print(json.dumps(report, indent=2))
     return 0 if report["risk"] == "low" else 1
 

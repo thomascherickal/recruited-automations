@@ -56,11 +56,11 @@ def main(argv=None):
     ap.add_argument("--resume", help="Your resume as a .txt file, to list gaps")
     ap.add_argument("--skills", help="A .txt file with one skill per line (default: built-in list)")
     a = ap.parse_args(argv)
-    postings = [p.read_text() for p in sorted(pathlib.Path(a.jd_dir).glob("*.txt"))]
+    postings = [p.read_text(encoding="utf-8") for p in sorted(pathlib.Path(a.jd_dir).glob("*.txt"))]
     skills = DEFAULT_SKILLS
     if a.skills:
-        skills = [s.strip() for s in pathlib.Path(a.skills).read_text().splitlines() if s.strip()]
-    resume = pathlib.Path(a.resume).read_text() if a.resume else None
+        skills = [s.strip() for s in pathlib.Path(a.skills).read_text(encoding="utf-8").splitlines() if s.strip()]
+    resume = pathlib.Path(a.resume).read_text(encoding="utf-8") if a.resume else None
     print(json.dumps(scan(postings, skills, resume), indent=2))
 
 

@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 async def main():
-    prompt = (ROOT / "prompts" / "tailor_proof.md").read_text()
+    prompt = (ROOT / "prompts" / "tailor_proof.md").read_text(encoding="utf-8")
     options = ClaudeAgentOptions(allowed_tools=["Read"], cwd=str(ROOT))
     async for message in query(prompt=prompt, options=options):
         if isinstance(message, ResultMessage):

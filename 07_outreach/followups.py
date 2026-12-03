@@ -48,10 +48,10 @@ def main(argv=None):
     ap.add_argument("--ics", help="Write due follow-ups to this calendar file")
     a = ap.parse_args(argv)
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
-    items = due(json.loads(pathlib.Path(a.leads_json).read_text()), today)
+    items = due(json.loads(pathlib.Path(a.leads_json).read_text(encoding="utf-8")), today)
     print(json.dumps(items, indent=2))
     if a.ics:
-        pathlib.Path(a.ics).write_text(to_ics(items, today))
+        pathlib.Path(a.ics).write_text(to_ics(items, today), encoding="utf-8", newline="")  # keep CRLF as is
 
 
 if __name__ == "__main__":

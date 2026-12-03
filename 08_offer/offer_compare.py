@@ -18,5 +18,5 @@ def rank(offers):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("offers_json")
-    for name, total in rank(json.loads(pathlib.Path(ap.parse_args().offers_json).read_text())):
+    for name, total in rank(json.loads(pathlib.Path(ap.parse_args().offers_json).read_text(encoding="utf-8"))):
         print(f"{name}: {total:,}")

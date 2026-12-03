@@ -30,7 +30,7 @@ def main(argv=None):
     ap.add_argument("draft", help="Draft text, or a case-study JSON file from case_study_writer.py")
     ap.add_argument("notes", help="Your own notes, the source of truth")
     a = ap.parse_args(argv)
-    raw, notes = pathlib.Path(a.draft).read_text(), pathlib.Path(a.notes).read_text()
+    raw, notes = pathlib.Path(a.draft).read_text(encoding="utf-8"), pathlib.Path(a.notes).read_text(encoding="utf-8")
     try:
         parsed = json.loads(raw)
     except json.JSONDecodeError:

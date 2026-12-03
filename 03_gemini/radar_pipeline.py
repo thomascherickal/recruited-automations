@@ -6,48 +6,20 @@ Writer   drafts a short pitch for each role above the threshold, through llm.cal
 Reviewer checks every draft with rules before it reaches your queue:
          no numbers that are not in your proof or the role, no banned phrases,
          a length cap. Nothing is ever sent. Approved drafts wait for you.
+
+Scout, Analyst and Reviewer are plain code in radar_stages.py, next to this file.
 """
 import argparse
 import json
 import pathlib
 import sys
-import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(HERE))
 import llm
-from textutil import mentions, numbers_in
-
-BANNED = ("i am passionate", "guaranteed", "dear sir/madam", "rockstar", "ninja")
-MAX_WORDS = 120
-
-
-def scout(feed_text):
-    """Parse a JSON list or an RSS document into roles, dropping duplicates."""
-    text = feed_text.strip()
-    if text.startswith("["):
-        items = json.loads(text)
-    else:
-        items = [{"title": i.findtext("title", ""), "url": i.findtext("link", ""),
-                  "text": i.findtext("description", ""), "company": i.findtext("author", "")}
-                 for i in ET.fromstring(text).iter("item")]
-    seen, roles = set(), []
-    for item in items:
-        key = item.get("url") or f"{item.get('title', '')}|{item.get('company', '')}".lower()
-        if key in seen:
-            continue
-        seen.add(key)
-        roles.append({"title": item.get("title", ""), "company": item.get("company", ""),
-                      "url": item.get("url", ""), "text": item.get("text", "")})
-    return roles
-
-
-def analyst(role, skills):
-    """Share of your skills the role mentions, 0 to 100."""
-    if not skills:
-        return 0
-    body = f"{role['title']} {role['text']}"
-    return round(100 * sum(mentions(body, s) for s in skills) / len(skills))
+from radar_stages import BANNED, MAX_WORDS, analyst, reviewer, scout  # noqa: F401
 
 
 def writer(role, proof, provider=None, model_fn=None):
@@ -57,21 +29,6 @@ def writer(role, proof, provider=None, model_fn=None):
         f"ROLE: {role['title']} at {role['company']}\n{role['text']}\n\nPROOF:\n{proof}"
     )
     return (model_fn or (lambda p: llm.call(p, provider=provider)))(prompt).strip()
-
-
-def reviewer(draft, role, proof):
-    problems = []
-    allowed = numbers_in(proof) | numbers_in(role["text"]) | numbers_in(role["title"])
-    invented = sorted(numbers_in(draft) - allowed)
-    if invented:
-        problems.append(f"numbers not found in your proof or the role: {', '.join(invented)}")
-    low = draft.lower()
-    problems += [f"banned phrase: {b}" for b in BANNED if b in low]
-    if len(draft.split()) > MAX_WORDS:
-        problems.append(f"longer than {MAX_WORDS} words")
-    if not draft:
-        problems.append("empty draft")
-    return {"approved": not problems, "problems": problems}
 
 
 def run_radar(feed_text, skills, proof, threshold=40, provider=None, model_fn=None):
@@ -93,7 +50,7 @@ def write_queue(results, out_dir):
     out = pathlib.Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     path = out / "radar-queue.json"
-    path.write_text(json.dumps(results, indent=2))
+    path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     return path
 
 
@@ -106,7 +63,7 @@ def main(argv=None):
     ap.add_argument("--provider")
     ap.add_argument("--out", default="drafts")
     a = ap.parse_args(argv)
-    results = run_radar(pathlib.Path(a.feed).read_text(), a.skills, pathlib.Path(a.proof).read_text(),
+    results = run_radar(pathlib.Path(a.feed).read_text(encoding="utf-8"), a.skills, pathlib.Path(a.proof).read_text(encoding="utf-8"),
                         a.threshold, a.provider)
     path = write_queue(results, a.out)
     approved = sum(r["approved"] for r in results)

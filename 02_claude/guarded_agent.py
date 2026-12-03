@@ -6,7 +6,8 @@ The model answers with one JSON action at a time:
     {"tool": "read_file", "args": {"path": "jd.txt"}}   or   {"final": "..."}
 
 Every guardrail from the chapter is built in: read-only tools, a sandbox
-folder, an allowlist, a step cap and an audit log of every action.
+folder, an allowlist, a step cap and an audit log of every action. The tools
+and the sandbox live in agent_tools.py, next to this file.
 """
 import argparse
 import json
@@ -14,60 +15,17 @@ import pathlib
 import sys
 import time
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE))
 import llm
-
-MAX_CHARS = 4000
-READ_ONLY = ("list_files", "read_file", "search")
-TOOL_HELP = (
-    "Tools (read-only):\n"
-    "- list_files(): names of the files you may read\n"
-    "- read_file(path): text of one file\n"
-    "- search(term): files that contain the term\n"
-    'Reply with ONE JSON object: {"tool": NAME, "args": {...}} to use a tool, '
-    'or {"final": "your answer"} when you are done.'
-)
-
-
-class Sandbox:
-    """Resolves paths and refuses anything outside one root folder."""
-
-    def __init__(self, root):
-        self.root = pathlib.Path(root).resolve()
-
-    def resolve(self, path):
-        target = (self.root / path).resolve()
-        if target != self.root and self.root not in target.parents:
-            raise PermissionError(f"{path} is outside the sandbox")
-        return target
-
-    def list_files(self):
-        return sorted(str(p.relative_to(self.root)) for p in self.root.rglob("*") if p.is_file())
-
-    def read_file(self, path):
-        return self.resolve(path).read_text()[:MAX_CHARS]
-
-    def search(self, term):
-        return [f for f in self.list_files() if term.lower() in self.read_file(f).lower()]
-
-
-def parse_action(reply):
-    """Turn a model reply into an action dict. Anything that is not an action is a final answer."""
-    start, end = reply.find("{"), reply.rfind("}")
-    if start != -1 and end > start:
-        try:
-            action = json.loads(reply[start:end + 1])
-        except json.JSONDecodeError:
-            action = None
-        if isinstance(action, dict) and ("tool" in action or "final" in action):
-            return action
-    return {"final": reply.strip()}
+from agent_tools import MAX_CHARS, READ_ONLY, TOOL_HELP, Sandbox, parse_action  # noqa: F401
 
 
 def run_agent(task, root, model_fn=None, provider=None, max_steps=6, allowed=READ_ONLY, log_path=None):
     if model_fn is None:
         model_fn = lambda prompt: llm.call(prompt, provider=provider)  # noqa: E731
-    box = Sandbox(root)
+    box = Sandbox(root, exclude=[log_path] if log_path else ())
     transcript, log = [], []
 
     def record(entry):
@@ -76,7 +34,7 @@ def run_agent(task, root, model_fn=None, provider=None, max_steps=6, allowed=REA
         if log_path:
             path = pathlib.Path(log_path)
             path.parent.mkdir(parents=True, exist_ok=True)
-            with path.open("a") as fh:
+            with path.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(entry) + "\n")
 
     for step in range(1, max_steps + 1):

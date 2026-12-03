@@ -19,9 +19,9 @@ def main(argv=None):
     ap.add_argument("site_json", help='{"name": ..., "summary": ..., "pages": [{"title", "url", "description"}]}')
     ap.add_argument("--out", default="llms.txt")
     a = ap.parse_args(argv)
-    site = json.loads(pathlib.Path(a.site_json).read_text())
+    site = json.loads(pathlib.Path(a.site_json).read_text(encoding="utf-8"))
     text = build(site["name"], site["summary"], site.get("pages", []))
-    pathlib.Path(a.out).write_text(text)
+    pathlib.Path(a.out).write_text(text, encoding="utf-8", newline="")
     print(f"Wrote {a.out} ({len(site.get('pages', []))} pages)")
 
 

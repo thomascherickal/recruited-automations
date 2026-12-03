@@ -63,3 +63,33 @@ def pytest_collection_modifyitems(items):
 
 
 EXAMPLES = ROOT / "examples"
+
+
+def scripted(*replies):
+    """A stand-in model that returns `replies` in order and remembers every prompt."""
+    replies, prompts = list(replies), []
+
+    def model(prompt):
+        prompts.append(prompt)
+        return replies.pop(0)
+    model.prompts = prompts
+    return model
+
+
+@pytest.fixture
+def box(tmp_path):
+    """A small sandbox folder for the Guarded Agent, with one nested file."""
+    (tmp_path / "jd.txt").write_text("We need Kubernetes and Python.")
+    (tmp_path / "notes").mkdir()
+    (tmp_path / "notes" / "p.txt").write_text("Migrated services to Kubernetes.")
+    return tmp_path
+
+
+@pytest.fixture
+def text_file(tmp_path):
+    """Write a text file into the test's own temporary folder and return its path."""
+    def _make(name, body):
+        path = tmp_path / name
+        path.write_text(body)
+        return path
+    return _make

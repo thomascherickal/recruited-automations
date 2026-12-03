@@ -11,7 +11,8 @@ running heads and page numbers are copied exactly.
 
 ## Use
 
-Put the three manuscripts in one folder with `sync_editions.py` and `palette.py`, then run:
+Put the three manuscripts in one folder with the tool's seven Python files (`sync_editions.py`, `build.py`,
+`check.py`, `editions.py`, `page.py`, `recolour.py` and `palette.py`), then run:
 
 ```bash
 python sync_editions.py RECRUITED-light-mode-manuscript.docx            # rebuilds dark and KDP
@@ -93,6 +94,20 @@ each edition will use instead.
 python -m pytest -q -p no:cacheprovider -o addopts="" --cov=. --cov-config=.coveragerc --cov-fail-under=100
 ```
 
-25 tests cover every line and branch of `sync_editions.py` and `palette.py`: colour mapping for both editions,
-contrast repair, page colour, the print panel, the KDP clean-up, `--check`, `--watch`, every command-line option
-and running as a script.
+28 tests cover every line and branch of all seven modules: colour mapping for both editions, contrast repair, page
+colour, the print panel, the KDP clean-up, `--check`, `--watch`, every command-line option, running as a script, and
+how files are written (an existing output is replaced in one step and keeps your file's permissions).
+
+The tool works the same on Windows, macOS, Linux and ChromeOS. On Windows, run it with `py` instead of `python`.
+
+| Module | Job |
+|---|---|
+| `sync_editions.py` | The command line |
+| `build.py` | Builds editions, once or on every save |
+| `check.py` | The contrast report |
+| `editions.py` | What differs between dark and KDP, and the colour repair maths |
+| `recolour.py` | Recolours text, shading and borders in the Word XML |
+| `page.py` | Page colour and the dark print panel |
+| `palette.py` | Every colour, in one table |
+
+No file in this folder is longer than 100 lines (see `AGENTS.md` at the top of the repository).

@@ -35,7 +35,7 @@ def check(profiles):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Compare name, title and location across your profiles.")
     ap.add_argument("profiles_json", help='{"linkedin": {"name": ..., "title": ..., "location": ...}, ...}')
-    report = check(json.loads(pathlib.Path(ap.parse_args(argv).profiles_json).read_text()))
+    report = check(json.loads(pathlib.Path(ap.parse_args(argv).profiles_json).read_text(encoding="utf-8")))
     print(json.dumps(report, indent=2))
     return 0 if report["consistent"] else 1
 
