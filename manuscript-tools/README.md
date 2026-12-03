@@ -51,7 +51,7 @@ Table lines reach at least 3:1. The colours live in `palette.py`; `--check` reco
 
 | Role | Light mode (you edit) | Dark mode | KDP print |
 |---|---|---|---|
-| Page | FBF8F1 ivory | 0A0A0A near-black | white paper (no page colour) |
+| Page | FBF8F1 ivory | 000000 black | white paper (no page colour) |
 | Body text | 1C1C1C | ECE6D6 | 000000 |
 | Muted (bylines, running heads, page numbers) | 55503F | C4BBA5 | 333333 |
 | Title and chapter headings | 5C4300 | E6C972 | 000000 |

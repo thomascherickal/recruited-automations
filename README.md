@@ -106,7 +106,7 @@ Table lines reach at least 3:1. `palette.py` holds the colours and `--check` rec
 
 | Role | Light mode (you edit) | Dark mode | KDP print |
 |---|---|---|---|
-| Page | FBF8F1 | 0A0A0A | white paper |
+| Page | FBF8F1 | 000000 | white paper |
 | Body text | 1C1C1C | ECE6D6 | 000000 |
 | Muted text (bylines, running heads, page numbers) | 55503F | C4BBA5 | 333333 |
 | Title and chapter headings | 5C4300 | E6C972 | 000000 |

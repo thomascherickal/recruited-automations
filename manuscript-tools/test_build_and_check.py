@@ -15,7 +15,7 @@ def test_build_dark_and_kdp(tmp_path):
     dark = build.build(light, tmp_path / "d.docx", "dark")
     assert dark.mapped == 1
     doc = read(tmp_path / "d.docx", "word/document.xml")
-    assert 'w:val="FFD700"' in doc and '<w:background w:color="0A0A0A"/>' in doc
+    assert 'w:val="FFD700"' in doc and '<w:background w:color="000000"/>' in doc
     assert page.PANEL_ID in read(tmp_path / "d.docx", "word/header1.xml")
     assert "<w:displayBackgroundShape/>" in read(tmp_path / "d.docx", "word/settings.xml")
     assert read(tmp_path / "d.docx", "docProps/core.xml") == "<cp/>"

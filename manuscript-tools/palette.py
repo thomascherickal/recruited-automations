@@ -1,14 +1,14 @@
 """The RECRUITED colour system for all three editions, checked against WCAG 2.x contrast.
 
 You edit the LIGHT edition. sync_editions.py derives the other two from it:
-- DARK: near-black pages for screens, with a printable dark panel;
+- DARK: pure black pages for screens, with a printable dark panel;
 - KDP:  black ink on white paper for the paperback.
 
 Targets: 7:1 (WCAG AAA) for every text colour; 3:1 (WCAG non-text) for table lines.
 Light-mode text also passes 7:1 on white paper, so it prints well too.
 """
 
-LIGHT_PAGE, DARK_PAGE, PAPER = "FBF8F1", "0A0A0A", "FFFFFF"
+LIGHT_PAGE, DARK_PAGE, PAPER = "FBF8F1", "000000", "FFFFFF"
 LIGHT_CODE_BG, DARK_CODE_BG, KDP_CODE_BG = "F2ECDD", "1A1A1A", "F2F2F2"
 TEXT_TARGET, RULE_TARGET = 7.0, 3.0
 
