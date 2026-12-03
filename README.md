@@ -56,6 +56,64 @@ Copy `examples/flywheel.example.json` into `data/` and point it at your own file
 
 Run one suite with `pytest -m smoke` (or `unit`, `functional`, `integration`, `regression`, `e2e`). The `tests` workflow runs them in that order on every push.
 
+## Keeping the Dark-Mode Manuscript in Sync
+
+The manuscript comes in three Word editions: KDP print, light mode and dark mode. Edit only the
+light-mode file. `manuscript-tools/sync_dark.py` rebuilds the dark-mode file from it, changing colours only,
+never your text or layout. It needs Python 3.10 or newer and nothing else.
+
+    cd manuscript-tools
+    python sync_dark.py RECRUITED-light-mode-manuscript.docx -o RECRUITED-dark-mode-manuscript.docx
+    python sync_dark.py RECRUITED-light-mode-manuscript.docx -o RECRUITED-dark-mode-manuscript.docx --watch
+    python sync_dark.py RECRUITED-light-mode-manuscript.docx --check
+
+- The first command syncs once. Without `-o`, the output name is the input name with "light" replaced by "dark".
+- `--watch` keeps running and re-syncs every time you save in Word. Press Ctrl+C to stop it.
+- `--check` prints a contrast report and exits with code 1 if any colour is below target.
+- Keep `palette.py` in the same folder as `sync_dark.py`.
+
+### Colours and Contrast
+
+Every text colour reaches at least 7:1 contrast (WCAG AAA) on its page, on screen and on white paper.
+Table lines reach at least 3:1. `palette.py` holds the colours and `--check` recomputes every figure.
+
+| Role | Light mode | Dark mode |
+|---|---|---|
+| Page | FBF8F1 | 0A0A0A |
+| Body text | 1C1C1C | ECE6D6 |
+| Muted text (bylines, running heads, page numbers) | 55503F | C4BBA5 |
+| Title and chapter headings | 5C4300 | E6C972 |
+| Section headings | 6B5010 | C9A84C |
+| Links (underlined) | 6E5000 | FFD700 |
+| Inline code | 5E4508 | F0DEA8 |
+| Code blocks | 242424 on F2ECDD | E8E2D2 on 1A1A1A |
+| Table lines | 9C7F35 | C9A84C |
+
+### Your Own Edits
+
+- Text you colour yourself keeps its hue and is lightened in the dark edition until it reads at 7:1 on black.
+- Cell and paragraph shading is darkened until light text on it reads at 7:1.
+- Word theme-colour links are removed from recoloured items, so the new colour sticks.
+- Word highlights switch to their dark versions, for example yellow to dark yellow.
+- `--check` warns you about any colour you added that is below 7:1 on the light page, so you can fix it there.
+
+### Printing
+
+- **Light mode** prints as dark text on white paper, because Word skips the ivory page colour by default.
+  Every colour above still passes 7:1 on white.
+- **Dark mode** prints dark. Word does not print page colour by default, so the tool also places a full-page
+  dark panel behind the text in every page header, and headers do print. Pages stay dark on paper, in PDF
+  exports and in other viewers. It uses a lot of ink, so the light edition is the better choice for paper.
+- **KDP print** is its own black-on-white edition, with links in 6E5000, underlined.
+
+### Tests
+
+    cd manuscript-tools
+    python -m pytest -q -p no:cacheprovider -o addopts="" --cov=. --cov-config=.coveragerc --cov-fail-under=100
+
+13 tests cover every line and branch of the sync tool. The `tests` workflow runs them as a separate step,
+so the book's own suite stays at 193 tests.
+
 ## Scheduled Workflows
 
 | Workflow | Needs |

@@ -13,4 +13,4 @@ markers = [
 [tool.coverage.run]
 source = ["."]
 branch = true
-omit = ["tests/*"]
+omit = ["tests/*", "manuscript-tools/*"]
